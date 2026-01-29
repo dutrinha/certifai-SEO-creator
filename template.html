@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{titulo}} | CertifAI</title>
+    <meta name="description" content="{{descricao_seo}}">
+
+    <!-- Canonical URL (SEO Técnico) -->
+    <link rel="canonical" href="{{canonical_url}}">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <!-- Open Graph (Social Media) -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="{{titulo}}">
+    <meta property="og:description" content="{{descricao_seo}}">
+    <meta property="og:url" content="{{canonical_url}}">
+    <meta property="og:site_name" content="CertifAI">
+    <meta property="og:image" content="https://certifai.com.br/share-image.jpg"> <!-- Imagem padrão -->
+
+    <!-- Schema.org (Dados Estruturados) -->
+    <script type="application/ld+json">
+    {{schema_json}}
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #00C853;
+            /* Emerald Green */
+            --primary-dark: #009624;
+            --secondary: #1a202c;
+            /* Dark Slate */
+            --accent-warning: #FF9800;
+            --bg-color: #f8fafc;
+            --text-main: #334155;
+            --text-light: #64748b;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.95);
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Reset & Base */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--secondary);
+            font-weight: 700;
+            margin-bottom: 0.75em;
+            line-height: 1.25;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            border-left: 4px solid var(--primary);
+            padding-left: 1rem;
+            margin-top: 2.5rem;
+        }
+
+        h3 {
+            font-size: 1.35rem;
+            margin-top: 2rem;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1.125rem;
+        }
+
+        strong {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        ul,
+        ol {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Links */
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        a:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 1.75rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo img {
+            height: 32px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .logo:hover {
+            text-decoration: none;
+        }
+
+        .btn-nav {
+            background: var(--secondary);
+            color: var(--white);
+            padding: 0.6rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-nav:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        /* Main Layout */
+        main {
+            max-width: 800px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        article {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 3rem;
+        }
+
+        .meta-info {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        /* EXAM TIP BOX (Dica de Prova) - UX/Conversion */
+        .exam-tip-box {
+            background-color: #FFF8E1;
+            /* Amber 50 */
+            border-left: 5px solid var(--accent-warning);
+            padding: 1.5rem;
+            margin: 2.5rem 0;
+            border-radius: 8px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .exam-tip-box h3 {
+            color: #E65100;
+            /* Orange 900 */
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .exam-tip-box p {
+            margin-bottom: 0;
+            color: #4E342E;
+            font-size: 1.05rem;
+        }
+
+        /* CTA Section */
+        .cta-box {
+            background: linear-gradient(135deg, #00C853 0%, #009624 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 16px;
+            text-align: center;
+            margin: 4rem 0;
+            box-shadow: 0 20px 25px -5px rgba(0, 200, 83, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-box h2 {
+            color: white;
+            border: none;
+            padding: 0;
+            margin-top: 0;
+            margin-bottom: 1rem;
+        }
+
+        .cta-box p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn-cta {
+            background: white;
+            color: var(--primary-dark);
+            padding: 1rem 2.5rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.125rem;
+            box-shadow: var(--shadow-md);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            text-decoration: none;
+        }
+
+        .cta-bg-circle {
+            position: absolute;
+            top: -50%;
+            left: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 1.5rem;
+            font-size: 0.95rem;
+            color: var(--text-light);
+            background: white;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            article {
+                padding: 1.5rem;
+            }
+
+            .header-container {
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-container">
+            <a href="https://app.certifai.com.br/" class="logo">
+                <img src="{{favicon_base64}}" alt="Logo">
+                CertifAI
+            </a>
+            <a href="https://app.certifai.com.br/onboarding" class="btn-nav">Entrar na Plataforma</a>
+        </div>
+    </header>
+
+    <main>
+        <article>
+            <div class="meta-info">Certificações Financeiras &bull; Guia Completo</div>
+            <h1>{{titulo}}</h1>
+
+            <div class="content">
+                {{conteudo_html}}
+            </div>
+
+            <!-- Injeção Condicional da Dica de Prova -->
+            {{dica_visual}}
+
+        </article>
+
+        <div class="cta-box">
+            <div class="cta-bg-circle"></div>
+            <h2>Quer garantir sua aprovação?</h2>
+            <p>Monte seu plano de estudos personalizado. Pratique com questões reais sobre
+                <strong>{{keyword}}</strong> e seja aprovado de primeira.
+            </p>
+            <a href="https://app.certifai.com.br" class="btn-cta">
+                Começar Simulado Grátis
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6">
+                    </path>
+                </svg>
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 CertifAI. Todos os direitos reservados.</p>
+        <p style="font-size: 0.85rem; opacity: 0.8;">O material mais completo para CPA, C-Pro R, C-Pro I</p>
+    </footer>
+</body>
+
+</html>
